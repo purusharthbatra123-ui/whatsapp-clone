@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WhatsApp</title>
+
+<style>
+  /* ---------- Basic reset ---------- */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: Helvetica, Arial, sans-serif;
+    color: #222222;
+    line-height: 1.5;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  ul {
+    list-style: none;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  /* ---------- Colors used throughout the page ---------- */
+  /* Green: #25D366  Dark teal: #075E54  Light teal: #128C7E */
+
+  /* ---------- Header / Navigation bar ---------- */
+  header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e5e5e5;
+    position: sticky;
+    top: 0;
+  }
+
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 15px 20px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #075E54;
+  }
+
+  .logo img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+  }
+
+  .nav-links a {
+    font-weight: 500;
+    transition: color 0.3s ease;
+  }
+
+  .nav-links a:hover {
+    color: #25D366;
+  }
+
+  .nav-links a:focus {
+    outline: 2px solid #25D366;
+  }
+
+  .btn-download {
+    background-color: #25D366;
+    color: #ffffff;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+  }
+
+  .btn-download:hover {
+    background-color: #128C7E;
+  }
+
+  .btn-download:active {
+    transform: scale(0.97);
+  }
+
+  /* ---------- Hero section ---------- */
+  .hero {
+    background-color: #f7f7f7;
+    padding: 60px 20px;
+  }
+
+  .hero-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+  }
+
+  .hero-text {
+    flex: 1;
+    min-width: 280px;
+  }
+
+  .hero-text h1 {
+    font-size: 42px;
+    color: #075E54;
+    margin-bottom: 20px;
+  }
+
+  .hero-text p {
+    font-size: 17px;
+    color: #555555;
+    margin-bottom: 30px;
+    max-width: 450px;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background-color: #25D366;
+    color: #ffffff;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+  }
+
+  .btn-primary:hover {
+    background-color: #128C7E;
+  }
+
+  .btn-secondary {
+    background-color: #ffffff;
+    color: #075E54;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+    border: 2px solid #075E54;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .btn-secondary:hover {
+    background-color: #075E54;
+    color: #ffffff;
+  }
+
+  .hero-image {
+    flex: 1;
+    min-width: 280px;
+    text-align: center;
+  }
+
+  .hero-image img {
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  }
+
+  /* ---------- Features section (CSS Grid) ---------- */
+  .features {
+    padding: 70px 20px;
+  }
+
+  .features h2 {
+    text-align: center;
+    color: #075E54;
+    font-size: 30px;
+    margin-bottom: 45px;
+  }
+
+  .feature-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+
+  .feature-card {
+    background-color: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    padding: 30px 20px;
+    text-align: center;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+
+  .feature-card:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    transform: translateY(-5px);
+  }
+
+  .feature-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+  }
+
+  .feature-card h3 {
+    color: #075E54;
+    margin-bottom: 10px;
+    font-size: 19px;
+  }
+
+  .feature-card p {
+    color: #555555;
+    font-size: 15px;
+  }
+
+  /* ---------- Download CTA section ---------- */
+  .download-section {
+    background-color: #075E54;
+    color: #ffffff;
+    text-align: center;
+    padding: 60px 20px;
+  }
+
+  .download-section h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+  }
+
+  .download-section p {
+    margin-bottom: 30px;
+    color: #d9f2ec;
+  }
+
+  .device-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .device-buttons a {
+    background-color: #ffffff;
+    color: #075E54;
+    padding: 12px 22px;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .device-buttons a:hover {
+    background-color: #25D366;
+    color: #ffffff;
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    background-color: #f7f7f7;
+    padding: 40px 20px 20px;
+  }
+
+  .footer-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 25px;
+  }
+
+  .footer-column h4 {
+    color: #075E54;
+    margin-bottom: 12px;
+  }
+
+  .footer-column ul li {
+    margin-bottom: 8px;
+  }
+
+  .footer-column a {
+    color: #555555;
+    transition: color 0.3s ease;
+  }
+
+  .footer-column a:hover {
+    color: #25D366;
+  }
+
+  .footer-bottom {
+    text-align: center;
+    border-top: 1px solid #e0e0e0;
+    padding-top: 15px;
+    font-size: 14px;
+    color: #777777;
+  }
+
+  /* ---------- Media queries for tablet ---------- */
+  @media (max-width: 768px) {
+    .hero-text h1 {
+      font-size: 32px;
+    }
+
+    .feature-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* ---------- Media queries for mobile ---------- */
+  @media (max-width: 480px) {
+    .navbar {
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hero-text {
+      text-align: center;
+    }
+
+    .hero-text p {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-buttons {
+      justify-content: center;
+    }
+
+    .feature-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Header and navigation bar -->
+  <header>
+    <nav class="navbar">
+      <a href="#" class="logo">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp logo">
+        WhatsApp
+      </a>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#download">Download</a></li>
+        <li><a href="#">Security</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+      <a href="#download" class="btn-download">Get WhatsApp</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero section -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1>Simple. Reliable. Private.</h1>
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+            Sed do eiusmod tempor incididunt ut labore et dolore
+            magna aliqua, sent securely to the people who matter most.
+          </p>
+          <div class="hero-buttons">
+            <a href="#download" class="btn-primary">Download for Windows</a>
+            <a href="#download" class="btn-secondary">Download for Mac</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="https://placehold.co/380x520/ffffff/128C7E?text=Chat+Preview" alt="Chat screen preview">
+        </div>
+      </div>
+    </section>
+
+    <!-- Features section using CSS Grid -->
+    <section class="features" id="features">
+      <h2>Why people choose WhatsApp</h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <h3>End-to-end encrypted</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Reliable messaging</h3>
+          <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💬</div>
+          <h3>Speak freely</h3>
+          <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download call-to-action section -->
+    <section class="download-section" id="download">
+      <h2>Download WhatsApp for any device</h2>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, available everywhere.</p>
+      <div class="device-buttons">
+        <a href="#">Android</a>
+        <a href="#">iOS</a>
+        <a href="#">Windows</a>
+        <a href="#">Mac</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-column">
+        <h4>WhatsApp</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Brand</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Security</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>This is a Lorem Ipsum learning project, not affiliated with WhatsApp Inc.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
